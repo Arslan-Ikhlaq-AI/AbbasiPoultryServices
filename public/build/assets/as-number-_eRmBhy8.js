@@ -1,0 +1,1 @@
+import{N as e}from"./proxy-mZilEjss.js";function t(t){return e(t)&&`ownerSVGElement`in t}var n=e=>typeof e==`number`?e:parseFloat(e);export{t as n,n as t};
