@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react';
+import Title from '@/components/site/title';
 
-/** The opening of every inner page, with the logo's three streaks running in from the side. */
+/** The opening of every inner page, with the three streaks of the logo's tail running in from the side. */
 export default function PageIntro({
     title,
     children,
@@ -9,11 +10,11 @@ export default function PageIntro({
     children: ReactNode;
 }) {
     return (
-        <section className="relative overflow-hidden bg-mist pt-20">
+        <section className="band bg-navy-deep text-white">
             <svg
                 aria-hidden="true"
                 viewBox="0 0 600 260"
-                className="absolute right-0 bottom-0 hidden h-[78%] w-auto md:block"
+                className="absolute right-0 bottom-0 -z-10 hidden h-[66%] w-auto md:block"
             >
                 <path
                     className="streak"
@@ -30,15 +31,18 @@ export default function PageIntro({
                     className="streak"
                     style={{ animationDelay: '0.24s' }}
                     d="M600 174 C430 172 220 186 20 236 C230 210 430 206 600 214Z"
-                    fill="var(--color-navy)"
+                    fill="#fff"
                 />
             </svg>
-            <div className="relative mx-auto max-w-7xl px-5 py-16 sm:px-8 md:py-24">
-                <h1 className="display rise max-w-[14ch] text-[clamp(2.5rem,6vw,4.5rem)] text-navy">
+            <div className="mx-auto max-w-7xl px-5 pt-36 pb-14 sm:px-8 md:pt-48 md:pb-20">
+                <Title
+                    as="h1"
+                    className="max-w-[14ch] text-[clamp(2.5rem,6vw,4.75rem)]"
+                >
                     {title}
-                </h1>
+                </Title>
                 <p
-                    className="rise mt-5 max-w-[46ch] text-lg leading-relaxed text-steel md:text-xl"
+                    className="rise mt-5 max-w-[46ch] text-lg leading-relaxed text-white/85 md:text-xl"
                     style={{ animationDelay: '0.1s' }}
                 >
                     {children}

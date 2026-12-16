@@ -1,49 +1,102 @@
-import { lazy } from 'react';
+import type { MouseEvent } from 'react';
+import { birdColors } from '@/components/site/bird-colors';
 import { ButtonLink } from '@/components/site/button-link';
-import LazyScene from '@/components/site/lazy-scene';
-import { orderUrl } from '@/layouts/site-layout';
+import HeroFilm from '@/components/site/hero-film';
+import Title from '@/components/site/title';
+import { cn } from '@/lib/utils';
 import { services } from '@/routes';
+import { birds, business } from '@/site/content';
+import { orderUrl } from '@/site/links';
 
-const HeroScene = lazy(() => import('@/components/site/hero-scene'));
+/** Takes the customer down to the order form, with the cursor already in that bird's box. */
+function startOrder(event: MouseEvent<HTMLAnchorElement>, id: string) {
+    const box = document.getElementById(id);
+
+    if (!box) {
+        return;
+    }
+
+    event.preventDefault();
+    box.scrollIntoView({
+        block: 'center',
+        behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches
+            ? 'auto'
+            : 'smooth',
+    });
+    box.focus({ preventScroll: true });
+}
 
 export default function Hero() {
     return (
-        <section className="hero-sky relative isolate h-[max(100svh,44rem)] overflow-hidden">
+        <section className="band flex min-h-[max(100svh,42rem)] flex-col justify-end bg-navy-deep text-white">
             <div className="absolute inset-0 -z-10">
-                <LazyScene
-                    fallback={
-                        <img
-                            src="/images/logo.png"
-                            alt=""
-                            className="absolute right-[6%] bottom-[8%] w-[min(80%,34rem)]"
-                        />
-                    }
-                >
-                    <HeroScene />
-                </LazyScene>
+                <HeroFilm />
+                <div className="hero-shade absolute inset-0" />
             </div>
 
-            <div className="mx-auto max-w-7xl px-5 pt-[clamp(7rem,17svh,11rem)] sm:px-8">
-                <h1 className="display rise text-[clamp(1.4rem,7.5vw,5.5rem)] text-navy italic">
-                    Fresh chicken,
-                    <br />
-                    Rawalpindi to Bagh.
-                </h1>
-                <p
-                    className="rise mt-5 max-w-[40ch] text-lg leading-relaxed text-ink md:text-xl"
-                    style={{ animationDelay: '0.12s' }}
-                >
-                    We deliver broiler, breeder and layer in wholesale
-                    quantities, and sell fresh chicken at our own shops.
-                </p>
+            <div className="mx-auto flex w-full max-w-7xl flex-col gap-x-12 gap-y-9 px-5 pt-40 pb-8 sm:px-8 lg:flex-row lg:items-end lg:justify-between lg:pb-12">
+                <div>
+                    <Title
+                        as="h1"
+                        glow
+                        accent="supplied daily."
+                        className="max-w-[8.6em] text-[clamp(2.75rem,min(6.3vw,13svh),6rem)]"
+                    >
+                        Fresh chicken,
+                    </Title>
+                    <p
+                        className="rise mt-6 max-w-[44ch] text-lg leading-relaxed text-white/90 md:text-xl"
+                        style={{ animationDelay: '0.35s' }}
+                    >
+                        Wholesale broiler, breeder and layer, brought from the
+                        farm to shops and kitchens from {business.from} to{' '}
+                        {business.to}.
+                    </p>
+                    <div
+                        className="rise mt-7 flex flex-wrap gap-3"
+                        style={{ animationDelay: '0.5s' }}
+                    >
+                        <ButtonLink href={orderUrl}>Place an order</ButtonLink>
+                        <ButtonLink href={services.url()} look="glass">
+                            See our services
+                        </ButtonLink>
+                    </div>
+                </div>
+
                 <div
-                    className="rise mt-7 flex flex-wrap gap-3"
-                    style={{ animationDelay: '0.24s' }}
+                    className="rise shrink-0 self-start rounded-[2.5rem] bg-navy-deep/45 p-5 ring-1 ring-white/25 backdrop-blur-lg ring-inset sm:p-7 lg:self-auto"
+                    style={{ animationDelay: '0.65s' }}
                 >
-                    <ButtonLink href={orderUrl}>Place an order</ButtonLink>
-                    <ButtonLink href={services.url()} look="line">
-                        See our services
-                    </ButtonLink>
+                    <h2 className="text-lg font-bold">
+                        What do you need today?
+                    </h2>
+                    <ul className="mt-5 flex gap-4 sm:gap-6">
+                        {birds.map((bird) => (
+                            <li key={bird.kind}>
+                                <a
+                                    href="#order"
+                                    onClick={(event) =>
+                                        startOrder(event, `amount-${bird.kind}`)
+                                    }
+                                    className="group block rounded-[2rem] text-center font-bold"
+                                >
+                                    <img
+                                        src={`/images/birds/${bird.kind}.webp`}
+                                        alt=""
+                                        width={1000}
+                                        height={1000}
+                                        className={cn(
+                                            'size-20 rounded-full object-cover ring-4 transition-[scale,box-shadow] duration-300 group-hover:scale-105 group-hover:ring-8 sm:size-24',
+                                            birdColors[bird.kind].ring,
+                                        )}
+                                    />
+                                    <span className="mt-3 block">
+                                        {bird.name}
+                                    </span>
+                                </a>
+                            </li>
+                        ))}
+                    </ul>
                 </div>
             </div>
         </section>

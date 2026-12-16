@@ -1,5 +1,12 @@
 import { Form, Head, usePage } from '@inertiajs/react';
-import { Clock, Mail, MapPin, MessageCircle, Phone } from 'lucide-react';
+import {
+    ChevronDown,
+    Clock,
+    Mail,
+    MapPin,
+    MessageCircle,
+    Phone,
+} from 'lucide-react';
 import type { ReactNode } from 'react';
 import { buttonClass } from '@/components/site/button-link';
 import PageIntro from '@/components/site/page-intro';
@@ -8,7 +15,7 @@ import { store } from '@/routes/contact';
 import { business, whatsappUrl } from '@/site/content';
 
 const field =
-    'mt-2 block w-full rounded-lg border-2 border-line bg-white px-4 py-3 text-lg aria-invalid:border-[#c62828]';
+    'mt-2 block w-full rounded-[1.75rem] border-2 border-line bg-white px-6 py-3 text-lg aria-invalid:border-[#c62828]';
 
 function Field({
     name,
@@ -89,11 +96,16 @@ export default function Contact() {
                     )}
                     <dl className="mt-10 space-y-7">
                         {details.map(({ icon: Icon, ...detail }) => (
-                            <div key={detail.label} className="flex gap-4">
-                                <Icon
+                            <div
+                                key={detail.label}
+                                className="flex items-center gap-4"
+                            >
+                                <span
                                     aria-hidden="true"
-                                    className="mt-1 shrink-0 text-flame"
-                                />
+                                    className="grid size-14 shrink-0 place-items-center rounded-full bg-mist text-navy"
+                                >
+                                    <Icon />
+                                </span>
                                 <div>
                                     <dt className="text-steel">
                                         {detail.label}
@@ -108,7 +120,7 @@ export default function Contact() {
                     </dl>
                 </div>
 
-                <div className="rounded-2xl bg-mist p-6 sm:p-10">
+                <div className="rounded-[2.5rem] bg-mist p-6 sm:p-10">
                     <h2 className="text-2xl font-bold text-navy">
                         Send a message
                     </h2>
@@ -157,17 +169,26 @@ export default function Contact() {
                                     error={errors.topic}
                                 >
                                     {(props) => (
-                                        <select {...props}>
-                                            <option value="wholesale">
-                                                Wholesale services
-                                            </option>
-                                            <option value="shop">
-                                                Our shops
-                                            </option>
-                                            <option value="other">
-                                                Something else
-                                            </option>
-                                        </select>
+                                        <span className="relative block">
+                                            <select
+                                                {...props}
+                                                className={`${props.className} appearance-none pr-14`}
+                                            >
+                                                <option value="wholesale">
+                                                    Wholesale services
+                                                </option>
+                                                <option value="shop">
+                                                    Our shops
+                                                </option>
+                                                <option value="other">
+                                                    Something else
+                                                </option>
+                                            </select>
+                                            <ChevronDown
+                                                aria-hidden="true"
+                                                className="pointer-events-none absolute top-1/2 right-5 -translate-y-1/2 text-navy"
+                                            />
+                                        </span>
                                     )}
                                 </Field>
                                 <Field

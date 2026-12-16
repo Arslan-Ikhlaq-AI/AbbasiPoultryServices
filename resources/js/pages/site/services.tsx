@@ -2,6 +2,7 @@ import { Head } from '@inertiajs/react';
 import { motion } from 'motion/react';
 import OrderForm from '@/components/site/order-form';
 import PageIntro from '@/components/site/page-intro';
+import Title from '@/components/site/title';
 import { birds, payments, questions, services, steps } from '@/site/content';
 
 export default function Services() {
@@ -20,16 +21,17 @@ export default function Services() {
             </PageIntro>
 
             <section className="mx-auto max-w-7xl px-5 py-20 sm:px-8 md:py-28">
-                <h2 className="display text-[clamp(2rem,4.2vw,3.25rem)] text-navy">
-                    Our services
-                </h2>
+                <Title accent="services" className="text-navy">
+                    Our
+                </Title>
                 <div className="mt-10 border-b border-line">
                     {birds.map((bird) => (
                         <div
                             key={bird.kind}
-                            className="grid gap-x-10 gap-y-2 border-t border-line py-8 md:grid-cols-[1fr_1.7fr_1fr] md:items-baseline"
+                            id={bird.kind}
+                            className="grid scroll-mt-24 gap-x-10 gap-y-2 border-t border-line py-8 md:grid-cols-[1fr_1.7fr_1fr] md:items-baseline"
                         >
-                            <h3 className="display text-3xl text-navy italic md:text-4xl">
+                            <h3 className="display text-3xl text-navy md:text-4xl">
                                 {bird.name}
                             </h3>
                             <p className="max-w-[48ch] text-lg leading-relaxed">
@@ -43,11 +45,11 @@ export default function Services() {
                 </div>
             </section>
 
-            <section className="bg-navy-deep text-white">
+            <section className="band bg-navy-deep text-white">
                 <div className="mx-auto grid max-w-7xl gap-12 px-5 py-20 sm:px-8 md:py-28 lg:grid-cols-[0.8fr_1.4fr]">
-                    <h2 className="display text-[clamp(2rem,4.2vw,3.25rem)]">
-                        What comes with it
-                    </h2>
+                    <Title glow accent="with it">
+                        What comes
+                    </Title>
                     <div className="grid gap-x-12 gap-y-10 sm:grid-cols-2">
                         {services.map((service) => (
                             <div key={service.title}>
@@ -64,9 +66,9 @@ export default function Services() {
             </section>
 
             <section className="mx-auto max-w-7xl px-5 py-20 sm:px-8 md:py-28">
-                <h2 className="display text-[clamp(2rem,4.2vw,3.25rem)] text-navy">
-                    How an order works
-                </h2>
+                <Title accent="works" className="text-navy">
+                    How an order
+                </Title>
                 <div className="relative mt-12">
                     <motion.div
                         aria-hidden="true"
@@ -101,9 +103,7 @@ export default function Services() {
             <OrderForm />
 
             <section className="mx-auto grid max-w-7xl gap-10 px-5 py-20 sm:px-8 md:py-28 lg:grid-cols-[0.8fr_1.4fr]">
-                <h2 className="display text-[clamp(2rem,4.2vw,3.25rem)] text-navy">
-                    Questions
-                </h2>
+                <Title className="text-navy">Questions</Title>
                 <div className="border-b border-line">
                     {questions.map((item) => (
                         <details
@@ -114,7 +114,7 @@ export default function Services() {
                                 {item.q}
                                 <span
                                     aria-hidden="true"
-                                    className="text-2xl leading-none text-flame transition-transform duration-300 group-open:rotate-45"
+                                    className="grid size-10 shrink-0 place-items-center rounded-full bg-mist text-2xl leading-none text-navy transition-[rotate,background-color,color] duration-300 group-open:rotate-45 group-open:bg-navy group-open:text-white"
                                 >
                                     +
                                 </span>

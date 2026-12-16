@@ -10,6 +10,8 @@ export type Sampled = { sample: boolean };
 
 export const business = {
     name: 'Abbasi Poultry Services',
+    /** The words beside the bird in the logo. */
+    logo: { name: 'Abbasi', line: 'Poultry Services' },
     from: 'Rawalpindi',
     to: 'Bagh',
 
@@ -86,6 +88,26 @@ export const payments = [
     'JazzCash',
     'Easypaisa',
     'Cheque',
+];
+
+/** The short facts under the sentence about the business, on the home and about pages. */
+export const facts = [
+    {
+        title: 'Daily rate',
+        text: 'One rate for each kind of bird, set fresh every day.',
+    },
+    {
+        title: 'Delivery',
+        text: 'Every day. Order for today, or for tomorrow.',
+    },
+    {
+        title: 'Warehouse',
+        text: 'Our own, with stock held for Ramadan and busy days.',
+    },
+    {
+        title: 'Ways to pay',
+        text: payments.join(', '),
+    },
 ];
 
 export const steps = [

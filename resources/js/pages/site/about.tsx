@@ -1,8 +1,10 @@
 import { Head } from '@inertiajs/react';
 import { ButtonLink } from '@/components/site/button-link';
+import { LogoMark } from '@/components/site/logo';
+import OurBusiness from '@/components/site/our-business';
 import PageIntro from '@/components/site/page-intro';
-import RouteLine from '@/components/site/route-line';
 import { contact } from '@/routes';
+import { business } from '@/site/content';
 
 const points = [
     {
@@ -35,12 +37,9 @@ export default function About() {
             </PageIntro>
 
             <section className="mx-auto grid max-w-7xl gap-14 px-5 py-20 sm:px-8 md:py-28 lg:grid-cols-[1fr_1.1fr] lg:items-center lg:gap-20">
-                <img
-                    src="/images/logo.png"
-                    alt="Abbasi Poultry Services logo: a white delivery truck with a rooster on its side"
-                    width={580}
-                    height={367}
-                    className="mx-auto w-full max-w-lg"
+                <LogoMark
+                    label={`${business.name} logo: a navy rooster whose tail is three streaks`}
+                    className="mx-auto w-full max-w-[16rem] text-navy lg:max-w-sm"
                 />
                 <div className="border-b border-line">
                     {points.map((point) => (
@@ -59,7 +58,7 @@ export default function About() {
                 </div>
             </section>
 
-            <RouteLine />
+            <OurBusiness />
 
             <section className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-8 px-5 py-20 sm:px-8">
                 <p className="max-w-[30ch] text-2xl font-semibold text-balance text-navy md:text-3xl">

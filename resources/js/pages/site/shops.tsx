@@ -3,6 +3,7 @@ import { Clock, MapPin } from 'lucide-react';
 import { ButtonLink } from '@/components/site/button-link';
 import PageIntro from '@/components/site/page-intro';
 import SampleTag from '@/components/site/sample-tag';
+import Title from '@/components/site/title';
 import { contact, services } from '@/routes';
 import { shops } from '@/site/content';
 
@@ -32,15 +33,15 @@ export default function Shops() {
             </PageIntro>
 
             <section className="mx-auto max-w-7xl px-5 py-20 sm:px-8 md:py-28">
-                <h2 className="display text-[clamp(2rem,4.2vw,3.25rem)] text-navy">
-                    Where to find us
-                </h2>
+                <Title accent="find us" className="text-navy">
+                    Where to
+                </Title>
                 {shown.length > 0 ? (
                     <div className="mt-10 grid gap-6 md:grid-cols-2">
                         {shown.map((shop) => (
                             <article
                                 key={shop.name}
-                                className="rounded-2xl bg-mist p-7 sm:p-9"
+                                className="rounded-[2.5rem] bg-mist p-7 sm:p-10"
                             >
                                 <h3 className="flex flex-wrap items-center gap-3 text-2xl font-bold text-navy">
                                     {shop.name}
@@ -71,11 +72,9 @@ export default function Shops() {
                 )}
             </section>
 
-            <section className="bg-gold">
+            <section className="band bg-gold">
                 <div className="mx-auto grid max-w-7xl gap-10 px-5 py-20 text-ink sm:px-8 md:py-28 lg:grid-cols-[0.8fr_1.4fr]">
-                    <h2 className="display text-[clamp(2rem,4.2vw,3.25rem)]">
-                        On the counter
-                    </h2>
+                    <Title>On the counter</Title>
                     <ul className="border-b-2 border-ink/20">
                         {counter.map((item) => (
                             <li

@@ -3,8 +3,10 @@ import BirdPicker from '@/components/site/bird-picker';
 import { ButtonLink } from '@/components/site/button-link';
 import Hero from '@/components/site/hero';
 import OrderForm from '@/components/site/order-form';
+import OurBusiness from '@/components/site/our-business';
 import Reviews from '@/components/site/reviews';
-import RouteLine from '@/components/site/route-line';
+import SupplyLine from '@/components/site/supply-line';
+import Title from '@/components/site/title';
 import { services, shops } from '@/routes';
 
 export default function Home() {
@@ -18,41 +20,52 @@ export default function Home() {
                 />
             </Head>
             <Hero />
+            <SupplyLine />
             <BirdPicker />
-            <RouteLine />
-            <section className="grid md:grid-cols-2">
-                <div className="bg-gold py-16 md:py-24">
-                    <div className="px-5 sm:px-8 md:ml-auto md:max-w-160">
-                        <h2 className="display text-[clamp(1.9rem,3.4vw,2.75rem)] text-ink">
+            <OurBusiness />
+            <section className="band bg-white">
+                <div className="mx-auto grid max-w-7xl gap-5 px-5 py-20 sm:px-8 md:py-28 lg:grid-cols-[1.3fr_1fr]">
+                    <div className="relative isolate flex flex-col items-start overflow-hidden rounded-[2.5rem] bg-gold p-8 pb-60 text-ink sm:min-h-[30rem] sm:p-12 sm:pr-[42%]">
+                        <img
+                            src="/images/farm/house.webp"
+                            alt=""
+                            width={1000}
+                            height={1000}
+                            loading="lazy"
+                            className="absolute -right-[10%] -bottom-20 -z-10 w-72 rounded-full sm:-right-[16%] sm:-bottom-[18%] sm:w-[62%]"
+                        />
+                        <Title className="text-[clamp(1.9rem,3.4vw,2.75rem)]">
                             For your business
-                        </h2>
-                        <p className="mt-4 max-w-[40ch] text-lg leading-relaxed text-ink">
+                        </Title>
+                        <p className="mt-4 mb-8 max-w-[34ch] text-lg leading-relaxed">
                             Regular service for chicken shops, restaurants and
                             caterers, at the day’s rate, with a proper record of
                             your account.
                         </p>
-                        <ButtonLink
-                            href={services.url()}
-                            className="mt-7 bg-navy text-white hover:bg-navy-deep"
-                        >
+                        <ButtonLink href={services.url()} look="navy">
                             Wholesale services
                         </ButtonLink>
                     </div>
-                </div>
-                <div className="bg-flame px-5 py-16 sm:px-8 md:py-24 lg:pl-16">
-                    <h2 className="display text-[clamp(1.9rem,3.4vw,2.75rem)] text-ink">
-                        For your home
-                    </h2>
-                    <p className="mt-4 max-w-[40ch] text-lg leading-relaxed text-ink">
-                        Buy fresh chicken over the counter at one of our own
-                        shops, as much or as little as you need.
-                    </p>
-                    <ButtonLink
-                        href={shops.url()}
-                        className="mt-7 bg-navy text-white hover:bg-navy-deep"
-                    >
-                        Find a shop
-                    </ButtonLink>
+                    <div className="relative isolate flex flex-col items-start overflow-hidden rounded-[2.5rem] bg-comb p-8 pb-60 text-white sm:min-h-[30rem] sm:p-12">
+                        <img
+                            src="/images/birds/breeder.webp"
+                            alt=""
+                            width={1000}
+                            height={1000}
+                            loading="lazy"
+                            className="absolute -right-[10%] -bottom-20 -z-10 w-72 rounded-full sm:-right-[14%] sm:-bottom-[24%] sm:w-[62%]"
+                        />
+                        <Title className="text-[clamp(1.9rem,3.4vw,2.75rem)]">
+                            For your home
+                        </Title>
+                        <p className="mt-4 mb-8 max-w-[34ch] text-lg leading-relaxed text-white/90">
+                            Buy fresh chicken over the counter at one of our own
+                            shops, as much or as little as you need.
+                        </p>
+                        <ButtonLink href={shops.url()} look="white">
+                            Find a shop
+                        </ButtonLink>
+                    </div>
                 </div>
             </section>
             <Reviews />

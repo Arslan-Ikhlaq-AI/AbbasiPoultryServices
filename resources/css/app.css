@@ -26,6 +26,13 @@
     --color-line: #d5dfef;
     --color-flame: #f67412;
     --color-gold: #f5b014;
+    --color-peach: #ffe6d1;
+    --color-sky: #dbe7fc;
+    --color-butter: #ffeec4;
+    --color-comb: #d4233d;
+    --color-leaf: #0f7a52;
+    --color-blush: #ffe1e3;
+    --color-mint: #d9f3e4;
 
     --radius-lg: var(--radius);
     --radius-md: calc(var(--radius) - 2px);
@@ -165,12 +172,12 @@
     background: #fff;
 }
 
-/* The logo's lettering is wide, heavy and slanted. Headlines borrow that. */
+/* The wide, heavy lettering of the logo, shared by the headlines. */
 .display {
-    font-stretch: 116%;
-    font-weight: 800;
-    letter-spacing: -0.025em;
-    line-height: 1.02;
+    font-stretch: 114%;
+    font-weight: 750;
+    letter-spacing: -0.03em;
+    line-height: 1;
     text-wrap: balance;
 }
 
@@ -179,14 +186,190 @@
     outline-offset: 3px;
 }
 
-.hero-sky {
+/*
+ * Bands of colour, edge to edge. Each one slides up over the band before it
+ * with round shoulders. One that stands between plain sections is round at
+ * both ends, and the first on a page fills the top of the screen.
+ */
+.site {
+    --curve: clamp(2rem, 4.5vw, 4rem);
+}
+
+.band {
+    position: relative;
+    isolation: isolate;
+    overflow: clip;
+    border-radius: var(--curve) var(--curve) 0 0;
+}
+
+.band:has(+ :not(.band)) {
+    border-radius: var(--curve);
+}
+
+main > .band:first-child {
+    border-top-left-radius: 0;
+    border-top-right-radius: 0;
+}
+
+.band + .band,
+main:has(> .band:last-child) + .band {
+    margin-top: calc(-1 * var(--curve));
+}
+
+/* Room for the next band to slide over. */
+.band:has(+ .band),
+main > .band:last-child {
+    padding-bottom: var(--curve);
+}
+
+/* Navy over the film where the words are. The rest of the picture stays clear. */
+.hero-shade {
+    background:
+        linear-gradient(180deg, rgb(10 28 66 / 0.6) 0%, transparent 22%),
+        linear-gradient(
+            90deg,
+            rgb(10 28 66 / 0.78) 0%,
+            rgb(10 28 66 / 0.62) 34%,
+            transparent 68%
+        ),
+        linear-gradient(0deg, rgb(10 28 66 / 0.85) 0%, transparent 42%);
+}
+
+/* On a phone the words take the lower part of the film. */
+@media (max-width: 63.99rem) {
+    .hero-shade {
+        background:
+            linear-gradient(180deg, rgb(10 28 66 / 0.6) 0%, transparent 18%),
+            linear-gradient(
+                0deg,
+                rgb(10 28 66 / 0.96) 0%,
+                rgb(10 28 66 / 0.8) 48%,
+                transparent 80%
+            );
+    }
+}
+
+.sunrise {
     background: linear-gradient(
-        180deg,
-        #c9dbf6 0%,
-        #e4edfb 38%,
-        #fdeed6 66%,
-        #fbdcae 100%
+        125deg,
+        var(--color-flame) 0%,
+        #f98c14 50%,
+        var(--color-gold) 100%
     );
+}
+
+/* Lettering with light moving through it, for the words that matter most in a title. */
+.glow-text,
+.ember-text {
+    background-size: 220% 100%;
+    background-clip: text;
+    color: transparent;
+    animation: light 7s ease-in-out infinite alternate;
+}
+
+.glow-text {
+    background-image: linear-gradient(
+        100deg,
+        #ff8a1f 0%,
+        var(--color-gold) 35%,
+        #ffe9a8 55%,
+        var(--color-gold) 75%,
+        #ff8a1f 100%
+    );
+}
+
+.ember-text {
+    background-image: linear-gradient(
+        100deg,
+        var(--color-comb) 0%,
+        #c9480a 50%,
+        var(--color-comb) 100%
+    );
+}
+
+@keyframes light {
+    to {
+        background-position: 100% 0;
+    }
+}
+
+/* A thin ring of the brand's colours turning slowly around the menu bar. */
+@property --turn {
+    syntax: '<angle>';
+    inherits: false;
+    initial-value: 0deg;
+}
+
+.rim::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    border-radius: inherit;
+    padding: 2px;
+    background: conic-gradient(
+        from var(--turn),
+        var(--color-flame),
+        var(--color-gold),
+        #27b57e,
+        #4d86ff,
+        var(--color-comb),
+        var(--color-flame)
+    );
+    mask:
+        linear-gradient(#000 0 0) content-box exclude,
+        linear-gradient(#000 0 0);
+    pointer-events: none;
+    animation: turn 9s linear infinite;
+}
+
+@keyframes turn {
+    to {
+        --turn: 360deg;
+    }
+}
+
+@keyframes drop {
+    from {
+        transform: translateY(-130%);
+    }
+}
+
+.drop {
+    animation: drop 0.9s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+}
+
+/* A streak of light that crosses a button when the pointer arrives. */
+.sheen {
+    position: relative;
+    overflow: hidden;
+}
+
+.sheen::after {
+    content: '';
+    position: absolute;
+    inset-block: 0;
+    left: -45%;
+    width: 35%;
+    transform: skewX(-20deg);
+    background: linear-gradient(90deg, transparent, #fff9, transparent);
+    pointer-events: none;
+}
+
+.sheen:hover::after {
+    left: 120%;
+    transition: left 0.7s ease-out;
+}
+
+@keyframes settle {
+    from {
+        opacity: 0;
+        transform: scale(1.08);
+    }
+}
+
+.settle {
+    animation: settle 1.8s cubic-bezier(0.16, 1, 0.3, 1) backwards;
 }
 
 @keyframes rise {
@@ -200,7 +383,7 @@
     animation: rise 0.9s cubic-bezier(0.16, 1, 0.3, 1) backwards;
 }
 
-/* The three orange streaks behind the truck in the logo. */
+/* The three streaks of the logo's tail. */
 @keyframes streak {
     from {
         transform: scaleX(0);
@@ -215,7 +398,12 @@
 
 @media (prefers-reduced-motion: reduce) {
     .rise,
-    .streak {
+    .settle,
+    .streak,
+    .drop,
+    .glow-text,
+    .ember-text,
+    .rim::before {
         animation: none;
     }
 }

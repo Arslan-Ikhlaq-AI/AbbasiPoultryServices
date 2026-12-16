@@ -2,7 +2,7 @@
 export default function SampleTag({ className = '' }: { className?: string }) {
     return (
         <span
-            className={`inline-block rounded bg-gold px-2 py-0.5 text-xs font-bold text-ink ${className}`}
+            className={`inline-block rounded-full bg-gold px-2.5 py-0.5 text-xs font-bold text-ink ${className}`}
         >
             Sample
         </span>

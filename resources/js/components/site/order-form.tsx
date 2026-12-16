@@ -3,6 +3,7 @@ import { buttonClass } from '@/components/site/button-link';
 import { cn } from '@/lib/utils';
 import { birds, whatsappUrl } from '@/site/content';
 import type { BirdKind } from '@/site/content';
+import Title from '@/components/site/title';
 
 type Unit = 'KG' | 'MAUND';
 
@@ -35,7 +36,7 @@ export function orderMessage(
 }
 
 const choice =
-    'cursor-pointer rounded-md px-4 py-2 font-semibold text-steel transition-colors has-checked:bg-navy has-checked:text-white has-focus-visible:outline-3 has-focus-visible:outline-offset-2 has-focus-visible:outline-flame';
+    'cursor-pointer rounded-full px-4 py-2 font-semibold text-steel transition-colors has-checked:bg-navy has-checked:text-white has-focus-visible:outline-3 has-focus-visible:outline-offset-2 has-focus-visible:outline-flame';
 
 function Choice<T extends string>({
     label,
@@ -53,7 +54,7 @@ function Choice<T extends string>({
     return (
         <fieldset>
             <legend className="sr-only">{label}</legend>
-            <div className="inline-flex rounded-lg bg-mist p-1">
+            <div className="inline-flex rounded-full bg-mist p-1">
                 {options.map((option) => (
                     <label key={option.value} className={choice}>
                         <input
@@ -82,20 +83,18 @@ export default function OrderForm() {
     const message = orderMessage(amounts, unit, day === 'tomorrow');
 
     return (
-        <section id="order" className="scroll-mt-20 bg-mist">
+        <section id="order" className="band sunrise scroll-mt-8 md:scroll-mt-0">
             <div className="mx-auto grid max-w-7xl gap-12 px-5 py-20 sm:px-8 md:py-28 lg:grid-cols-[0.85fr_1fr] lg:gap-20">
                 <div>
-                    <h2 className="display text-[clamp(2rem,4.2vw,3.25rem)] text-navy">
-                        Write your order
-                    </h2>
-                    <p className="mt-4 max-w-[42ch] text-lg leading-relaxed text-steel">
+                    <Title className="text-ink">Write your order</Title>
+                    <p className="mt-4 max-w-[42ch] text-lg leading-relaxed text-ink">
                         Enter what you need and send it on WhatsApp. You can
                         check the message before it goes, and we reply to
                         confirm.
                     </p>
                     <div
                         aria-live="polite"
-                        className="mt-8 max-w-md rounded-2xl rounded-tl-sm bg-white p-5 text-lg leading-relaxed font-semibold whitespace-pre-line shadow-[0_10px_30px_-18px_rgb(10_28_66/0.5)]"
+                        className="mt-8 max-w-md rounded-[1.75rem] rounded-tl-md bg-white px-6 py-5 text-lg leading-relaxed font-semibold whitespace-pre-line shadow-[0_10px_30px_-18px_rgb(10_28_66/0.5)]"
                     >
                         {message || (
                             <span className="font-normal text-steel">
@@ -106,7 +105,7 @@ export default function OrderForm() {
                     </div>
                 </div>
 
-                <div className="rounded-2xl bg-white p-6 sm:p-9">
+                <div className="rounded-[2.25rem] bg-white p-6 sm:p-9">
                     {birds.map((bird) => (
                         <div
                             key={bird.kind}
@@ -143,7 +142,7 @@ export default function OrderForm() {
                                             [bird.kind]: event.target.value,
                                         })
                                     }
-                                    className="h-12 w-24 rounded-lg border-2 border-line px-3 text-right text-lg font-semibold tabular-nums placeholder:text-steel/60"
+                                    className="h-12 w-24 rounded-full border-2 border-line px-4 text-right text-lg font-semibold tabular-nums placeholder:text-steel/60"
                                 />
                                 <div className="w-38">
                                     {bird.kind === 'broiler' ? (
@@ -193,7 +192,7 @@ export default function OrderForm() {
                         aria-disabled={!message}
                         role="link"
                         className={cn(
-                            buttonClass('solid', 'w-full text-lg'),
+                            buttonClass('navy', 'w-full text-lg'),
                             !message && 'cursor-not-allowed opacity-50',
                         )}
                     >
