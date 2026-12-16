@@ -46,17 +46,17 @@ export default function HeroFilm() {
             loop
             playsInline
             preload="metadata"
-            poster="/video/farm.webp"
+            poster="/video/supply.webp"
             aria-hidden="true"
             tabIndex={-1}
-            className="settle absolute inset-0 size-full object-cover lg:object-left"
+            className="settle absolute inset-0 size-full object-cover object-[20%_50%] lg:object-left"
         >
             <source
-                src="/video/farm-tall.mp4"
+                src="/video/supply-tall.mp4"
                 type="video/mp4"
                 media="(max-width: 767px) and (orientation: portrait)"
             />
-            <source src="/video/farm.mp4" type="video/mp4" />
+            <source src="/video/supply.mp4" type="video/mp4" />
         </video>
     );
 }

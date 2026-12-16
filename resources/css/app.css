@@ -225,26 +225,33 @@ main > .band:last-child {
 /* Navy over the film where the words are. The rest of the picture stays clear. */
 .hero-shade {
     background:
-        linear-gradient(180deg, rgb(10 28 66 / 0.6) 0%, transparent 22%),
+        linear-gradient(180deg, rgb(10 28 66 / 0.55) 0%, transparent 20%),
+        radial-gradient(
+            56% 50% at 26% 64%,
+            rgb(10 28 66 / 0.72) 0%,
+            rgb(10 28 66 / 0.5) 55%,
+            transparent 100%
+        ),
         linear-gradient(
             90deg,
-            rgb(10 28 66 / 0.78) 0%,
-            rgb(10 28 66 / 0.62) 34%,
-            transparent 68%
+            rgb(10 28 66 / 0.7) 0%,
+            rgb(10 28 66 / 0.45) 40%,
+            transparent 66%
         ),
-        linear-gradient(0deg, rgb(10 28 66 / 0.85) 0%, transparent 42%);
+        linear-gradient(0deg, rgb(10 28 66 / 0.8) 0%, transparent 44%);
 }
 
-/* On a phone the words take the lower part of the film. */
+/* On a phone the words are a column of much the same height on every screen, so the navy is measured from the bottom. */
 @media (max-width: 63.99rem) {
     .hero-shade {
         background:
-            linear-gradient(180deg, rgb(10 28 66 / 0.6) 0%, transparent 18%),
+            linear-gradient(180deg, rgb(10 28 66 / 0.5) 0%, transparent 16%),
             linear-gradient(
                 0deg,
                 rgb(10 28 66 / 0.96) 0%,
-                rgb(10 28 66 / 0.8) 48%,
-                transparent 80%
+                rgb(10 28 66 / 0.84) 20rem,
+                rgb(10 28 66 / 0.72) 35rem,
+                transparent 46rem
             );
     }
 }
