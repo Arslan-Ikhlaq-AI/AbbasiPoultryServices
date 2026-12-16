@@ -63,8 +63,8 @@ export default function About() {
 
             <section className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-8 px-5 py-20 sm:px-8">
                 <p className="max-w-[30ch] text-2xl font-semibold text-balance text-navy md:text-3xl">
-                    Looking for a regular poultry service? Tell us what you use in a
-                    week.
+                    Looking for a regular poultry service? Tell us what you use
+                    in a week.
                 </p>
                 <ButtonLink href={contact.url()}>Contact us</ButtonLink>
             </section>

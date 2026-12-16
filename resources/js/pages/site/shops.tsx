@@ -27,8 +27,8 @@ export default function Shops() {
                 />
             </Head>
             <PageIntro title="Fresh chicken at our shops">
-                The same service we give businesses, now over the counter
-                for your kitchen.
+                The same service we give businesses, now over the counter for
+                your kitchen.
             </PageIntro>
 
             <section className="mx-auto max-w-7xl px-5 py-20 sm:px-8 md:py-28">
