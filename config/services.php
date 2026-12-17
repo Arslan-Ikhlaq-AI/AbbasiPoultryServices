@@ -28,6 +28,15 @@ return [
         'region' => env('AWS_DEFAULT_REGION', 'us-east-1'),
     ],
 
+    /*
+    | The Abbasi management system, which receives the orders and contact messages from this website.
+    | The key is WEBSITE_API_KEY in that system's own .env.
+    */
+    'office' => [
+        'url' => env('OFFICE_API_URL', 'https://app.abbasipoultryservices.com'),
+        'key' => env('OFFICE_API_KEY'),
+    ],
+
     'slack' => [
         'notifications' => [
             'bot_user_oauth_token' => env('SLACK_BOT_USER_OAUTH_TOKEN'),

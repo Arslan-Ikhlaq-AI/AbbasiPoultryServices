@@ -1,0 +1,1 @@
+import{d as e}from"./root-CxxTOpGk.js";function t(t){return e(t)&&`ownerSVGElement`in t}export{t};

@@ -1,52 +1,46 @@
 import type { ReactNode } from 'react';
+import { RingPhoto } from '@/components/site/ring-photo';
 import Title from '@/components/site/title';
 
-/** The opening of every inner page, with the three streaks of the logo's tail running in from the side. */
+/**
+ * The opening of every inner page: a title, a line or two and one round photo.
+ * It is the same size on all of them, so keep titles to two lines and the text short.
+ */
 export default function PageIntro({
     title,
+    accent,
+    photo,
     children,
 }: {
     title: string;
+    accent: string;
+    photo: string;
     children: ReactNode;
 }) {
     return (
         <section className="band bg-navy-deep text-white">
-            <svg
-                aria-hidden="true"
-                viewBox="0 0 600 260"
-                className="absolute right-0 bottom-0 -z-10 hidden h-[66%] w-auto md:block"
-            >
-                <path
-                    className="streak"
-                    d="M600 40 C420 44 250 66 90 112 C260 88 430 84 600 86Z"
-                    fill="var(--color-flame)"
+            <div aria-hidden="true" className="aurora" />
+            <div className="mx-auto grid max-w-7xl items-center gap-8 px-5 pt-28 pb-12 sm:px-8 md:grid-cols-[1fr_auto] md:gap-14 md:pt-30">
+                <div>
+                    <Title
+                        as="h1"
+                        glow
+                        accent={accent}
+                        className="text-[clamp(2.6rem,5.8vw,5rem)]"
+                    >
+                        {title}
+                    </Title>
+                    <p
+                        className="rise mt-4 max-w-[36ch] text-lg leading-relaxed text-white/85 md:text-xl"
+                        style={{ animationDelay: '0.15s' }}
+                    >
+                        {children}
+                    </p>
+                </div>
+                <RingPhoto
+                    src={photo}
+                    className="relative w-44 max-md:mx-auto md:w-64 lg:mr-10 lg:w-72"
                 />
-                <path
-                    className="streak"
-                    style={{ animationDelay: '0.12s' }}
-                    d="M600 112 C460 112 330 128 210 160 C340 146 470 144 600 148Z"
-                    fill="var(--color-gold)"
-                />
-                <path
-                    className="streak"
-                    style={{ animationDelay: '0.24s' }}
-                    d="M600 174 C430 172 220 186 20 236 C230 210 430 206 600 214Z"
-                    fill="#fff"
-                />
-            </svg>
-            <div className="mx-auto max-w-7xl px-5 pt-36 pb-14 sm:px-8 md:pt-48 md:pb-20">
-                <Title
-                    as="h1"
-                    className="max-w-[14ch] text-[clamp(2.5rem,6vw,4.75rem)]"
-                >
-                    {title}
-                </Title>
-                <p
-                    className="rise mt-5 max-w-[46ch] text-lg leading-relaxed text-white/85 md:text-xl"
-                    style={{ animationDelay: '0.1s' }}
-                >
-                    {children}
-                </p>
             </div>
         </section>
     );

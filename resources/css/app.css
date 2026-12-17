@@ -2,9 +2,6 @@
 
 @import 'tw-animate-css';
 
-@import '@fontsource-variable/archivo/wdth.css';
-@import '@fontsource-variable/archivo/wdth-italic.css';
-
 @source '../views';
 @source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
 
@@ -17,7 +14,8 @@
         'Noto Color Emoji';
 
     /* Website: colours taken from the logo */
-    --font-site: 'Archivo Variable', ui-sans-serif, system-ui, sans-serif;
+    --font-site: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
+    --font-accent: 'Instrument Serif', ui-serif, Georgia, serif;
     --color-navy: #12306e;
     --color-navy-deep: #0a1c42;
     --color-ink: #0b1530;
@@ -172,13 +170,22 @@
     background: #fff;
 }
 
-/* The wide, heavy lettering of the logo, shared by the headlines. */
+/* The heavy lettering of the logo, shared by the headlines. */
 .display {
-    font-stretch: 114%;
-    font-weight: 750;
-    letter-spacing: -0.03em;
-    line-height: 1;
+    font-weight: 800;
+    letter-spacing: -0.035em;
+    word-spacing: 0.08em;
+    line-height: 1.06;
     text-wrap: balance;
+}
+
+/* The slanted serif for the words that matter most in a title. */
+.accent {
+    font-family: var(--font-accent);
+    font-size: 1.1em;
+    font-style: italic;
+    font-weight: 400;
+    letter-spacing: 0;
 }
 
 .site :focus-visible {
@@ -222,37 +229,60 @@ main > .band:last-child {
     padding-bottom: var(--curve);
 }
 
-/* Navy over the film where the words are. The rest of the picture stays clear. */
-.hero-shade {
-    background:
-        linear-gradient(180deg, rgb(10 28 66 / 0.55) 0%, transparent 20%),
-        radial-gradient(
-            56% 50% at 26% 64%,
-            rgb(10 28 66 / 0.72) 0%,
-            rgb(10 28 66 / 0.5) 55%,
-            transparent 100%
-        ),
-        linear-gradient(
-            90deg,
-            rgb(10 28 66 / 0.7) 0%,
-            rgb(10 28 66 / 0.45) 40%,
-            transparent 66%
-        ),
-        linear-gradient(0deg, rgb(10 28 66 / 0.8) 0%, transparent 44%);
+/*
+ * A band with straight edges, for waves or a photo along its top. When it is
+ * the last on the page, the footer carries straight on from it as well.
+ */
+.band.level {
+    border-radius: 0;
 }
 
-/* On a phone the words are a column of much the same height on every screen, so the navy is measured from the bottom. */
-@media (max-width: 63.99rem) {
+main:has(> .level:last-child) + .band {
+    margin-top: 0;
+    border-radius: 0;
+}
+
+main:has(> .level:last-child) + .band .aurora {
+    mask-image: linear-gradient(transparent 25%, #000 50%);
+}
+
+main > .level:last-child {
+    padding-bottom: 0;
+}
+
+/*
+ * The opening fills the screen, and the next band's shoulders start just below
+ * it. The three birds stand at its foot, clear of those shoulders.
+ */
+.hero {
+    min-height: calc(max(100svh, 38rem) + var(--curve));
+    padding-bottom: calc(var(--curve) + 2rem) !important;
+    background: var(--color-navy-deep);
+}
+
+/* Navy over the film, deepest behind the words in the middle and the birds' names. */
+.hero-shade {
+    background:
+        linear-gradient(180deg, rgb(10 28 66 / 0.6) 0%, transparent 22%),
+        linear-gradient(0deg, rgb(10 28 66 / 0.7) 10%, transparent 42%),
+        radial-gradient(
+            62% 46% at 50% 42%,
+            rgb(10 28 66 / 0.66) 0%,
+            rgb(10 28 66 / 0.46) 55%,
+            transparent 100%
+        ),
+        rgb(10 28 66 / 0.2);
+}
+
+@media (max-width: 47.99rem) {
     .hero-shade {
-        background:
-            linear-gradient(180deg, rgb(10 28 66 / 0.5) 0%, transparent 16%),
-            linear-gradient(
-                0deg,
-                rgb(10 28 66 / 0.96) 0%,
-                rgb(10 28 66 / 0.84) 20rem,
-                rgb(10 28 66 / 0.72) 35rem,
-                transparent 46rem
-            );
+        background: linear-gradient(
+            180deg,
+            rgb(10 28 66 / 0.5) 0%,
+            rgb(10 28 66 / 0.7) 30%,
+            rgb(10 28 66 / 0.7) 60%,
+            rgb(10 28 66 / 0.6) 100%
+        );
     }
 }
 
@@ -263,6 +293,143 @@ main > .band:last-child {
         #f98c14 50%,
         var(--color-gold) 100%
     );
+}
+
+/*
+ * Early morning light, for the way from the farm to the door. It has no round
+ * shoulders: the colour starts under the waves that run along its top.
+ */
+.dawn {
+    border-radius: 0;
+}
+
+.dawn::before {
+    content: '';
+    position: absolute;
+    inset: calc(var(--curve) - 1px) 0 0;
+    z-index: -10;
+    background:
+        radial-gradient(50% 60% at 88% 62%, #ffe3c2 0%, transparent 100%),
+        linear-gradient(180deg, #fffaf3 0%, #fff1de 100%);
+}
+
+.drift {
+    animation: drift 25s linear infinite;
+}
+
+@keyframes drift {
+    to {
+        transform: translateX(-50%);
+    }
+}
+
+/*
+ * A light runs along the line in four seconds, then rests for two. Each stop
+ * answers as it passes, so their delays are a third of those four seconds apart.
+ */
+.travel {
+    --x: 0;
+    --y: 100%;
+    animation: travel 6s linear infinite;
+}
+
+@media (min-width: 48rem) {
+    .travel {
+        --x: 100%;
+        --y: 0;
+    }
+}
+
+.halo {
+    opacity: 0;
+    animation: halo 6s ease-out infinite;
+}
+
+.hop {
+    animation: hop 6s ease-in-out infinite;
+}
+
+@keyframes travel {
+    0% {
+        opacity: 0;
+    }
+    4%,
+    62% {
+        opacity: 1;
+    }
+    66.67%,
+    100% {
+        opacity: 0;
+        transform: translate(var(--x), var(--y));
+    }
+}
+
+@keyframes halo {
+    0% {
+        opacity: 0.45;
+        transform: scale(1);
+    }
+    22%,
+    100% {
+        opacity: 0;
+        transform: scale(1.55);
+    }
+}
+
+@keyframes hop {
+    0%,
+    14%,
+    100% {
+        transform: none;
+    }
+    6% {
+        transform: translateY(-4px) scale(1.14) rotate(-5deg);
+    }
+}
+
+/* Warm and blue light moving slowly behind the words on navy. */
+.aurora {
+    position: absolute;
+    inset: -25%;
+    z-index: -10;
+    background:
+        radial-gradient(34% 40% at 24% 28%, rgb(246 116 18 / 0.3), transparent),
+        radial-gradient(
+            40% 46% at 78% 70%,
+            rgb(58 112 222 / 0.45),
+            transparent
+        ),
+        radial-gradient(26% 32% at 70% 22%, rgb(212 35 61 / 0.22), transparent);
+    animation: aurora 18s ease-in-out infinite alternate;
+}
+
+@keyframes aurora {
+    from {
+        transform: translate(-5%, -4%) scale(1);
+    }
+    to {
+        transform: translate(6%, 5%) scale(1.15);
+    }
+}
+
+/* A row of cards that passes from right to left without end, fading out at both sides. */
+.passing {
+    overflow: hidden;
+    mask-image: linear-gradient(
+        90deg,
+        transparent,
+        #000 6%,
+        #000 94%,
+        transparent
+    );
+}
+
+.passing-row {
+    animation: drift linear infinite;
+}
+
+.passing:hover .passing-row {
+    animation-play-state: paused;
 }
 
 /* Lettering with light moving through it, for the words that matter most in a title. */
@@ -297,42 +464,6 @@ main > .band:last-child {
 @keyframes light {
     to {
         background-position: 100% 0;
-    }
-}
-
-/* A thin ring of the brand's colours turning slowly around the menu bar. */
-@property --turn {
-    syntax: '<angle>';
-    inherits: false;
-    initial-value: 0deg;
-}
-
-.rim::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    z-index: 1;
-    border-radius: inherit;
-    padding: 2px;
-    background: conic-gradient(
-        from var(--turn),
-        var(--color-flame),
-        var(--color-gold),
-        #27b57e,
-        #4d86ff,
-        var(--color-comb),
-        var(--color-flame)
-    );
-    mask:
-        linear-gradient(#000 0 0) content-box exclude,
-        linear-gradient(#000 0 0);
-    pointer-events: none;
-    animation: turn 9s linear infinite;
-}
-
-@keyframes turn {
-    to {
-        --turn: 360deg;
     }
 }
 
@@ -390,27 +521,31 @@ main > .band:last-child {
     animation: rise 0.9s cubic-bezier(0.16, 1, 0.3, 1) backwards;
 }
 
-/* The three streaks of the logo's tail. */
-@keyframes streak {
-    from {
-        transform: scaleX(0);
-    }
-}
-
-.streak {
-    transform-origin: right;
-    transform-box: fill-box;
-    animation: streak 1s cubic-bezier(0.16, 1, 0.3, 1) backwards;
-}
-
 @media (prefers-reduced-motion: reduce) {
     .rise,
     .settle,
-    .streak,
     .drop,
+    .drift,
+    .aurora,
+    .passing-row,
+    .halo,
+    .hop,
     .glow-text,
-    .ember-text,
-    .rim::before {
+    .ember-text {
         animation: none;
+    }
+
+    .lit {
+        opacity: 1 !important;
+        clip-path: none !important;
+    }
+
+    .travel,
+    .passing-row > [aria-hidden] {
+        display: none;
+    }
+
+    .passing {
+        overflow-x: auto;
     }
 }

@@ -15,5 +15,9 @@ declare module '@inertiajs/core' {
             sidebarOpen: boolean;
             [key: string]: unknown;
         };
+        flashDataType: {
+            /** The order the office has just received. */
+            order?: { number?: string };
+        };
     }
 }

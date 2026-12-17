@@ -4,12 +4,13 @@ import { business } from '@/site/content';
 import { logoBox, logoShapes } from '@/site/logo';
 
 const fills = {
-    body: 'currentColor',
+    pin: 'currentColor',
+    bird: 'var(--logo-bird, #fff)',
     flame: 'var(--color-flame)',
     gold: 'var(--color-gold)',
 };
 
-/** The bird on its own. The body takes the text colour: navy on light, white on dark. */
+/** The rooster in its pin. The pin takes the text colour, and --logo-bird can change the rooster from white. */
 export function LogoMark({
     label,
     ...props
@@ -34,7 +35,7 @@ export function LogoMark({
     );
 }
 
-/** The bird in a round badge, with the name beside it. */
+/** The logo with the name beside it: a navy pin on light, a white one on film or navy. */
 export function Logo({
     tone = 'navy',
     className,
@@ -50,16 +51,13 @@ export function Logo({
                 className,
             )}
         >
-            <span
+            {/* A little taller than the line it stands in, without making the menu taller. */}
+            <LogoMark
                 className={cn(
-                    'grid size-[2.15em] shrink-0 place-items-center rounded-full transition-colors duration-500',
-                    tone === 'navy'
-                        ? 'bg-navy text-white'
-                        : 'bg-white text-navy',
+                    '-my-[0.25em] h-[2.6em] w-auto shrink-0 transition-transform duration-500 ease-[cubic-bezier(0.34,1.56,0.64,1)] group-hover/logo:-translate-y-0.5 group-hover/logo:scale-106 motion-reduce:transition-none',
+                    tone === 'white' && '[--logo-bird:var(--color-navy)]',
                 )}
-            >
-                <LogoMark className="h-[1.5em] w-auto transition-transform duration-500 ease-[cubic-bezier(0.34,1.56,0.64,1)] group-hover/logo:scale-110 group-hover/logo:-rotate-12" />
-            </span>
+            />
             <span className="flex flex-col whitespace-nowrap">
                 <span className="display leading-none">
                     {business.logo.name}

@@ -9,9 +9,11 @@ export default function AppLogoIcon(props: SVGAttributes<SVGElement>) {
             viewBox={`${logoBox.x} ${logoBox.y} ${logoBox.width} ${logoBox.height}`}
             xmlns="http://www.w3.org/2000/svg"
         >
-            {logoShapes.map((shape) => (
-                <path key={shape.d} fillRule="evenodd" d={shape.d} />
-            ))}
+            {/* One path, so the rooster is cut out of the pin and shows what is behind it. */}
+            <path
+                fillRule="evenodd"
+                d={logoShapes.map((shape) => shape.d).join('')}
+            />
         </svg>
     );
 }

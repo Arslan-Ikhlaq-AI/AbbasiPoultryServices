@@ -15,6 +15,19 @@ export default defineConfig({
                 bunny('Instrument Sans', {
                     weights: [400, 500, 600],
                 }),
+                // The website wears the same pair of fonts as the EstateCamp website.
+                bunny('Plus Jakarta Sans', {
+                    weights: [400, 500, 600, 700, 800],
+                    preload: [
+                        { weight: 400 },
+                        { weight: 600 },
+                        { weight: 800 },
+                    ],
+                }),
+                bunny('Instrument Serif', {
+                    weights: [400],
+                    styles: ['italic'],
+                }),
             ],
         }),
         inertia(),

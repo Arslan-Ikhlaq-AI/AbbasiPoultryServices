@@ -24,7 +24,7 @@ export default function Title({
 }: {
     as?: keyof typeof tags;
     children: string;
-    /** The words at the end that carry the moving colour. */
+    /** The words at the end, in italics with light moving through them. */
     accent?: string;
     /** For titles on film or navy: the accent is gold, not red. */
     glow?: boolean;
@@ -48,14 +48,16 @@ export default function Title({
         >
             {all.map((text, i) => (
                 <span key={i}>
-                    {/* The mask is a little deeper than the line, so the tails of g and y show. */}
-                    <span className="-mb-[0.2em] inline-block overflow-clip pb-[0.2em] align-bottom">
+                    {/* The mask is larger than the word, so the tails of g and y and the slant of the italics show. */}
+                    <span className="-mx-[0.12em] -my-[0.22em] inline-block overflow-clip px-[0.12em] py-[0.22em] align-baseline">
                         <motion.span
                             variants={word}
                             className={cn(
-                                '-mb-[0.2em] inline-block origin-bottom-left pb-[0.2em]',
-                                i >= plain.length &&
-                                    (glow ? 'glow-text' : 'ember-text'),
+                                '-mx-[0.12em] -my-[0.22em] inline-block origin-bottom-left px-[0.12em] py-[0.22em]',
+                                i >= plain.length && [
+                                    'accent',
+                                    glow ? 'glow-text' : 'ember-text',
+                                ],
                             )}
                         >
                             {text}

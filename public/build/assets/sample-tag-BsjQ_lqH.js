@@ -1,1 +1,0 @@
-import{t as e}from"./compiler-runtime-B-cLthNM.js";import{t}from"./jsx-runtime-DyZJNswf.js";var n=e(),r=t();function i(e){let t=(0,n.c)(2),{className:i}=e,a=`inline-block rounded-full bg-gold px-2.5 py-0.5 text-xs font-bold text-ink ${i===void 0?``:i}`,o;return t[0]===a?o=t[1]:(o=(0,r.jsx)(`span`,{className:a,children:`Sample`}),t[0]=a,t[1]=o),o}export{i as t};

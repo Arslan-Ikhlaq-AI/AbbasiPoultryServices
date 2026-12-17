@@ -1,122 +1,117 @@
-import { useState } from 'react';
-import { birdColors } from '@/components/site/bird-colors';
+import { useMotionValueEvent, useScroll } from 'motion/react';
+import { useRef, useState } from 'react';
+import { PhotoRing } from '@/components/site/photo-ring';
+import Title from '@/components/site/title';
 import { cn } from '@/lib/utils';
 import { birds } from '@/site/content';
-import type { BirdKind } from '@/site/content';
-import Title from '@/components/site/title';
 
+/**
+ * The section stays still while you scroll through it, and each bird opens in turn.
+ * Choosing a name moves the page to that bird's place, so the two never disagree.
+ */
 export default function BirdPicker() {
-    const [kind, setKind] = useState<BirdKind>('broiler');
+    const track = useRef<HTMLDivElement>(null);
+    const [current, setCurrent] = useState(0);
+    const { scrollYProgress } = useScroll({
+        target: track,
+        offset: ['start start', 'end end'],
+    });
+
+    useMotionValueEvent(scrollYProgress, 'change', (progress) =>
+        setCurrent(
+            Math.min(birds.length - 1, Math.floor(progress * birds.length)),
+        ),
+    );
+
+    const goTo = (i: number) => {
+        if (!track.current) {
+            return;
+        }
+
+        const { top, height } = track.current.getBoundingClientRect();
+        const room = height - window.innerHeight;
+        window.scrollTo({
+            top: window.scrollY + top + (room * (i + 0.5)) / birds.length,
+            behavior: window.matchMedia('(prefers-reduced-motion: reduce)')
+                .matches
+                ? 'auto'
+                : 'smooth',
+        });
+    };
 
     return (
-        <section
-            className={cn(
-                'band transition-colors duration-700',
-                birdColors[kind].tint,
-            )}
-        >
-            <div className="mx-auto grid max-w-7xl items-center gap-x-20 px-5 py-20 sm:px-8 md:py-28 lg:grid-cols-[1fr_1.05fr]">
-                <div>
-                    <Title accent="one service" className="text-navy">
-                        Three birds,
-                    </Title>
-                    <p className="mt-4 max-w-[46ch] text-lg text-ink/80">
-                        Choose one to see what it is best for and how it is
-                        sold.
-                    </p>
+        <section className="band bg-mist">
+            <div ref={track} className="h-[270svh]">
+                <div className="sticky top-0 mx-auto grid min-h-svh max-w-7xl content-center items-center gap-x-20 px-5 pt-22 pb-6 sm:px-8 lg:grid-cols-[1.2fr_1fr]">
+                    <div>
+                        <Title accent="one service" className="text-navy">
+                            Three birds,
+                        </Title>
 
-                    <div className="mt-8 space-y-3">
-                        {birds.map((bird) => {
-                            const open = bird.kind === kind;
+                        <div className="mt-4 space-y-1 sm:mt-8">
+                            {birds.map((bird, i) => {
+                                const open = i === current;
 
-                            return (
-                                <div
-                                    key={bird.kind}
-                                    className={cn(
-                                        'rounded-[2.25rem] transition-colors duration-500',
-                                        open
-                                            ? birdColors[bird.kind].solid
-                                            : 'bg-white/70 text-navy hover:bg-white',
-                                    )}
-                                >
-                                    <h3>
-                                        <button
-                                            type="button"
-                                            aria-expanded={open}
-                                            aria-controls={`bird-${bird.kind}`}
-                                            onClick={() => setKind(bird.kind)}
-                                            className="flex w-full items-center justify-between gap-4 rounded-[2.25rem] px-7 py-5 text-left"
-                                        >
-                                            <span className="display text-2xl md:text-3xl">
-                                                {bird.name}
-                                            </span>
-                                            <span
-                                                className={cn(
-                                                    'transition-colors duration-500',
-                                                    !open && 'text-steel',
-                                                )}
-                                            >
-                                                {bird.line}
-                                            </span>
-                                        </button>
-                                    </h3>
+                                return (
                                     <div
-                                        id={`bird-${bird.kind}`}
-                                        inert={!open}
+                                        key={bird.kind}
                                         className={cn(
-                                            'grid transition-[grid-template-rows,opacity] duration-500 ease-out',
+                                            'rounded-[2rem] text-navy transition-[background-color,box-shadow] duration-700',
                                             open
-                                                ? 'grid-rows-[1fr] opacity-100'
-                                                : 'grid-rows-[0fr] opacity-0',
+                                                ? 'bg-white shadow-[0_24px_50px_-30px_rgb(10_28_66/0.45)]'
+                                                : 'hover:bg-white/60',
                                         )}
                                     >
-                                        <div className="overflow-hidden">
-                                            <p className="max-w-[44ch] px-7 text-lg leading-relaxed">
-                                                {bird.text}
-                                            </p>
-                                            <p
-                                                className={cn(
-                                                    'mt-3 px-7 pb-7 font-bold',
-                                                    birdColors[bird.kind].note,
-                                                )}
+                                        <h3>
+                                            <button
+                                                type="button"
+                                                aria-expanded={open}
+                                                aria-controls={`bird-${bird.kind}`}
+                                                onClick={() => goTo(i)}
+                                                className="flex w-full items-center justify-between gap-4 rounded-[2rem] px-6 py-3.5 text-left sm:px-7 sm:py-4.5"
                                             >
-                                                {bird.unit}
-                                            </p>
+                                                <span className="text-xl font-bold md:text-2xl">
+                                                    {bird.name}
+                                                </span>
+                                                <span className="text-right text-steel">
+                                                    {bird.line}
+                                                </span>
+                                            </button>
+                                        </h3>
+                                        <div
+                                            id={`bird-${bird.kind}`}
+                                            inert={!open}
+                                            className={cn(
+                                                'grid transition-[grid-template-rows,opacity] duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] motion-reduce:transition-none',
+                                                open
+                                                    ? 'grid-rows-[1fr] opacity-100'
+                                                    : 'grid-rows-[0fr] opacity-0',
+                                            )}
+                                        >
+                                            <div className="overflow-hidden">
+                                                <p className="max-w-[44ch] px-6 leading-relaxed text-ink sm:px-7 sm:text-lg sm:leading-relaxed">
+                                                    {bird.text}
+                                                </p>
+                                                <p className="mt-2 px-6 pb-5 font-bold text-[#b84d05] sm:mt-3 sm:px-7 sm:pb-7">
+                                                    {bird.unit}
+                                                </p>
+                                            </div>
                                         </div>
                                     </div>
-                                </div>
-                            );
-                        })}
+                                );
+                            })}
+                        </div>
                     </div>
-                </div>
 
-                <div className="relative order-first mx-auto mb-12 w-full max-w-80 lg:order-none lg:mb-0 lg:max-w-none">
-                    {/* A disc in the bird's own colour, showing behind the picture. */}
-                    <div
-                        aria-hidden="true"
-                        className={cn(
-                            'absolute inset-0 translate-x-[5%] translate-y-[5%] rounded-full transition-colors duration-700',
-                            birdColors[kind].solid,
-                        )}
+                    <PhotoRing
+                        photos={birds.map(({ kind, name }) => ({
+                            src: `/images/birds/${kind}.webp`,
+                            alt: name,
+                        }))}
+                        current={current}
+                        progress={scrollYProgress}
+                        className="order-first mx-auto mb-6 w-[min(14rem,42svh-8.75rem)] lg:order-none lg:mb-0 lg:w-[min(100%,27rem,62svh)]"
                     />
-                    <div className="relative aspect-square overflow-hidden rounded-full bg-white">
-                        {birds.map((bird) => (
-                            <img
-                                key={bird.kind}
-                                src={`/images/birds/${bird.kind}.webp`}
-                                alt={bird.kind === kind ? bird.name : ''}
-                                width={1000}
-                                height={1000}
-                                loading="lazy"
-                                className={cn(
-                                    'absolute inset-0 size-full object-cover transition-[opacity,scale] duration-1000 ease-[cubic-bezier(0.16,1,0.3,1)] motion-reduce:transition-none',
-                                    bird.kind === kind
-                                        ? 'opacity-100'
-                                        : 'scale-110 opacity-0',
-                                )}
-                            />
-                        ))}
-                    </div>
                 </div>
             </div>
         </section>
